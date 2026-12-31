@@ -16,14 +16,14 @@
       <p class="sous-titre">BUT GEII 2e année, parcours AII<br>En alternance chez SCS GTB</p>
       <p><a href="mailto:ruben2pires@gmail.com">ruben2pires@gmail.com</a></p>
     </div>
-    <!-- sommaire dessiné comme un grafcet -->
     <nav aria-label="Sommaire"><ol class="grafcet">
       <li><a href="#presentation"><span class="num">0</span><span class="action">Présentation</span></a></li>
       <li><a href="#concevoir"><span class="num">1</span><span class="action">Concevoir</span></a></li>
       <li><a href="#verifier"><span class="num">2</span><span class="action">Vérifier</span></a></li>
       <li><a href="#maintenir"><span class="num">3</span><span class="action">Maintenir</span></a></li>
       <li><a href="#integrer"><span class="num">4</span><span class="action">Intégrer</span></a></li>
-      <li><a href="#parcours"><span class="num">5</span><span class="action">Parcours</span></a></li>
+      <li><a href="#projets"><span class="num">5</span><span class="action">Projets</span></a></li>
+      <li><a href="#parcours"><span class="num">6</span><span class="action">Parcours</span></a></li>
     </ol></nav>
   </div>
 </header>
@@ -40,9 +40,8 @@
 </div>
 
 <h2>Compétences</h2>
-<p>Les niveaux suivent l'échelle des fiches d'autoévaluation : non traité, insuffisant, à améliorer, acquis, maîtrisé, expert.</p>
+<p>Les niveaux suivent l'échelle des fiches d'autoévaluation : non traité, insuffisant, à améliorer, acquis, maîtrisé, expert. <a href="fiches-autoevaluation.pdf" target="_blank">Voir mes fiches remplies (PDF)</a></p>
 
-<!-- CONCEVOIR -->
 <section class="etape" id="concevoir">
 <span class="num">1</span>
 <h3>Concevoir</h3>
@@ -54,7 +53,7 @@
 <tr>
   <td class="ac">Proposer des solutions techniques liées à l'analyse fonctionnelle</td>
   <td>
-    <p><b>SAE magasin vertical.</b> À la mise sous tension, le magasin doit toujours repartir de la même position : moteur arrêté, porte fermée, nacelle 1 devant la porte. J'ai fait le grafcet de cette partie (figure 1), puis le programme sous CODESYS pour un automate WAGO PFC200.</p>
+    <p><b>SAE magasin vertical.</b> À la mise sous tension, le magasin doit toujours repartir de la même position : moteur arrêté, porte fermée, nacelle 1 devant la porte. J'ai fait le grafcet de cette partie (figure 1), puis le programme sous CODESYS pour un automate WAGO PFC200.</p>
     <p><b>Alternance.</b> J'ai repris l'analyse fonctionnelle GTB d'un immeuble de bureaux après les remarques du client. Il manquait des vues, et certaines descriptions ne correspondaient pas aux vrais écrans.</p>
   </td>
   <td class="etat"><span class="jauge"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>Acquis</td>
@@ -79,10 +78,11 @@
   <div>
   <h4>Composantes essentielles</h4>
   <ul>
-  <li>Besoin client : l'analyse fonctionnelle a été reprise remarque par remarque.</li>
-  <li>Documents techniques : grafcet, analyse fonctionnelle, et une liste de points pour un campus (capteurs, automates, entrées/sorties).</li>
-  <li>Communication : comptes rendus de SAE en binôme, et un document relu par le client en entreprise.</li>
-</ul>
+    <li><b>Besoin client.</b> Le client comparait le document avec ses écrans. J'ai donc repris les descriptions vue par vue, au lieu de corriger seulement les phrases signalées.</li>
+    <li><b>Documents techniques.</b> Le grafcet fait le lien entre l'objectif et le programme. J'y ai mis les mêmes noms de variables que dans CODESYS, pour passer facilement de l'un à l'autre.</li>
+    <li><b>Communication.</b> On était deux sur le compte rendu, donc on a pris la même notation pour nos deux grafcets.</li>
+  </ul>
+  <p class="infos">Ressources : automatisme (grafcet, ladder, texte structuré), lecture de schémas électriques, programmation vue en BUT Informatique</p>
   </div>
   <div class="manque">
   <h4>Ce qu'il me manque</h4>
@@ -92,7 +92,6 @@
 
 </section>
 
-<!-- VERIFIER -->
 <section class="etape" id="verifier">
 <span class="num">2</span>
 <h3>Vérifier</h3>
@@ -104,7 +103,7 @@
 <tr>
   <td class="ac">Identifier les tests et mesures à mettre en place pour valider le fonctionnement d'un système</td>
   <td>
-    <p><b>TP supervision.</b> J'ai testé un petit programme ladder sur un automate WAGO en écrivant les variables depuis UaExpert, en OPC UA. Au premier essai, écrire l'entrée APA ne faisait rien : l'automate relit l'entrée physique à chaque cycle et écrase ma valeur. J'ai ajouté des variables internes xAPA et xAPB en parallèle, et là les sorties s'activent (figure 2).</p>
+    <p><b>TP supervision.</b> J'ai testé un petit programme ladder sur un automate WAGO en écrivant les variables depuis UaExpert, en OPC UA. Au premier essai, écrire l'entrée APA ne faisait rien : l'automate relit l'entrée physique à chaque cycle et écrase ma valeur. J'ai ajouté des variables internes xAPA et xAPB en parallèle, et là les sorties s'activent (figure 2).</p>
     <p><b>TP automatique.</b> J'ai mesuré la constante de temps d'un premier ordre de trois façons pour comparer : 10 ms à 63 %, 9,7 ms avec le temps de réponse à 5 %, et 9 ms avec le déphasage de 45°.</p>
   </td>
   <td class="etat"><span class="jauge"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>Acquis</td>
@@ -119,6 +118,18 @@
 </tbody>
 </table>
 
+<h4>Essais du TP supervision</h4>
+<table class="essais">
+<thead><tr><th>N°</th><th>Essai</th><th>Attendu</th><th>Obtenu</th><th>Conforme</th></tr></thead>
+<tbody>
+<tr><td class="n">1</td><td>Forcer l'entrée APA à TRUE dans CODESYS</td><td data-l="Attendu">La sortie VA passe à TRUE</td><td data-l="Obtenu">VA à TRUE</td><td data-l="Conforme">Oui</td></tr>
+<tr><td class="n">2</td><td>Écrire APA à true depuis UaExpert</td><td data-l="Attendu">VA passe à TRUE</td><td data-l="Obtenu">Rien ne change, l'entrée physique écrase la valeur</td><td data-l="Conforme">Non</td></tr>
+<tr><td class="n">3</td><td>Ajouter xAPA en parallèle, puis l'écrire à true</td><td data-l="Attendu">VA passe à TRUE</td><td data-l="Obtenu">VA à TRUE (figure 2)</td><td data-l="Conforme">Oui</td></tr>
+<tr><td class="n">4</td><td>Même essai avec xAPB</td><td data-l="Attendu">La sortie OA passe à TRUE</td><td data-l="Obtenu">OA à TRUE, VA reste à FALSE</td><td data-l="Conforme">Oui</td></tr>
+<tr><td class="n">5</td><td>Passer toto à true sur le serveur Prosys</td><td data-l="Attendu">Le voyant devient vert dans Panorama</td><td data-l="Obtenu">Voyant vert</td><td data-l="Conforme">Oui</td></tr>
+</tbody>
+</table>
+
 <figure class="cote">
   <button type="button" class="zoom"><img src="img/test-opcua.png" width="1100" height="931" alt="Programme ladder dans CODESYS et variables lues dans UaExpert"></button>
   <figcaption>Figure 2 : xAPA passe à true dans UaExpert, la sortie VA s'active dans CODESYS</figcaption>
@@ -128,20 +139,20 @@
   <div>
   <h4>Composantes essentielles</h4>
   <ul>
-  <li>Spécificités matérielles : une entrée physique ne se commande pas depuis la supervision, il faut passer par une variable interne.</li>
-  <li>Plan de tests et analyse : trois mesures du même paramètre, puis comparaison des résultats.</li>
-  <li>Normes et environnement : c'est ce que j'ai le moins travaillé. Je le vois surtout en entreprise avec le suivi des consommations d'énergie.</li>
-</ul>
+    <li><b>Spécificités matérielles.</b> L'automate relit ses entrées physiques à chaque cycle. C'est ce qui a fait échouer l'essai 2, et c'est pour ça que j'ai ajouté des variables internes.</li>
+    <li><b>Plan de tests et analyse.</b> L'essai raté m'a fait corriger le programme, puis j'ai refait le test. En automatique, les trois mesures donnent entre 9 et 10 ms, donc je peux faire confiance au résultat.</li>
+    <li><b>Normes et environnement.</b> En GTB, le décret BACS impose un système d'automatisation dans les bâtiments tertiaires au-dessus d'une certaine puissance de chauffage ou de climatisation (290 kW aujourd'hui, 70 kW en 2030 pour l'existant). Je ne l'ai pas encore utilisé dans mes essais.</li>
+  </ul>
+  <p class="infos">Ressources : cours et TP de supervision, TP d'automatique</p>
   </div>
   <div class="manque">
   <h4>Ce qu'il me manque</h4>
-  <p>Je teste au fur et à mesure, mais je ne rédige pas encore de vraie fiche de recette avec le résultat attendu et le résultat obtenu.</p>
+  <p>J'ai rempli ce tableau après les essais. Sur un vrai équipement il faut l'écrire avant, avec tous les résultats attendus. C'est la prochaine étape pour le magasin vertical.</p>
   </div>
 </div>
 
 </section>
 
-<!-- MAINTENIR -->
 <section class="etape" id="maintenir">
 <span class="num">3</span>
 <h3>Maintenir</h3>
@@ -160,7 +171,7 @@
 <tr>
   <td class="ac">Exécuter une opération de maintenance</td>
   <td>
-    <p>Pendant la même intervention, les pages du logiciel étaient très lentes. J'ai corrigé un réglage réseau du NAS et mesuré avant et après : une requête est passée de 4 s à 0,23 s.</p>
+    <p>Pendant la même intervention, les pages du logiciel étaient très lentes. J'ai corrigé un réglage réseau du NAS et mesuré avant et après : une requête est passée de 4 s à 0,23 s (figure 4).</p>
   </td>
   <td class="etat"><span class="jauge"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>Acquis</td>
 </tr>
@@ -174,7 +185,7 @@
 <tr>
   <td class="ac">Identifier la cause racine d'un dysfonctionnement</td>
   <td>
-    <p><b>Têtes thermostatiques :</b> elles étaient déclarées en classe C dans la passerelle, alors qu'elles sont en classe A. Elles n'écoutent que juste après avoir émis, donc la commande arrivait au mauvais moment.</p>
+    <p><b>Têtes thermostatiques :</b> elles étaient déclarées en classe C dans la passerelle, alors qu'elles sont en classe A. Elles n'écoutent que juste après avoir émis, donc la commande arrivait au mauvais moment (figure 3).</p>
     <p><b>Logiciel lent :</b> le NAS avait gardé l'adresse DNS de l'agence, qui n'est pas joignable chez le client. Chaque requête attendait une réponse qui n'arrivait pas.</p>
   </td>
   <td class="etat"><span class="jauge"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>Acquis</td>
@@ -182,14 +193,48 @@
 </tbody>
 </table>
 
+<figure>
+  <div class="schemas">
+    <svg viewBox="0 0 440 214" role="img" aria-label="Classe C : la passerelle envoie tout de suite, la tête n'écoute pas">
+      <text class="t" x="0" y="18">Réglage de départ : classe C</text>
+      <text x="0" y="65">Passerelle</text><path d="M92 60H432"/>
+      <text x="0" y="165">Tête</text><path d="M92 160H432"/>
+      <g class="a"><path d="M140 60V138M230 60V138M320 60V138"/>
+      <path d="M133 153l14 14m0-14l-14 14M223 153l14 14m0-14l-14 14M313 153l14 14m0-14l-14 14"/></g>
+      <text x="152" y="104">envoi</text><text x="242" y="104">envoi</text><text x="332" y="104">envoi</text>
+      <text x="92" y="202">La tête n'écoute pas, la consigne est perdue</text>
+    </svg>
+    <svg viewBox="0 0 440 214" role="img" aria-label="Classe A : la passerelle attend que la tête émette, puis envoie la consigne">
+      <text class="t" x="0" y="18">Après correction : classe A</text>
+      <text x="0" y="65">Passerelle</text><path d="M92 60H432"/>
+      <text x="0" y="165">Tête</text><path d="M92 160H432"/>
+      <path class="p" d="M130 60H300"/><rect x="123" y="53" width="14" height="14"/>
+      <text x="124" y="44">consigne en attente</text>
+      <path d="M250 160V66m-6 10l6-10 6 10"/><text x="150" y="116">la tête émet</text>
+      <rect x="282" y="152" width="70" height="16"/>
+      <g class="a"><path d="M316 60V146m-6-10l6 10 6-10"/></g><text x="328" y="104">envoi</text>
+      <text x="92" y="202">Elle écoute juste après, la consigne passe</text>
+    </svg>
+  </div>
+  <figcaption>Figure 3 : envoi d'une consigne à une tête thermostatique LoRaWAN (schéma simplifié)</figcaption>
+</figure>
+<figure>
+  <div class="barres">
+    <span>Avant</span><span class="b"><i style="width:100%"></i></span><b>4 s</b>
+    <span>Après</span><span class="b"><i style="width:5.75%"></i></span><b>0,23 s</b>
+  </div>
+  <figcaption>Figure 4 : temps d'une requête sur le logiciel de suivi énergétique, avant et après la correction du DNS</figcaption>
+</figure>
+
 <div class="bilan">
   <div>
   <h4>Composantes essentielles</h4>
   <ul>
-  <li>Types de maintenance : surtout du correctif pour l'instant.</li>
-  <li>Communication : pendant l'intervention sur le NAS, j'étais en contact avec le développeur et un collègue sur place.</li>
-  <li>Outils numériques : réseau LoRaWAN, conteneurs Docker, capture de trames réseau.</li>
-</ul>
+    <li><b>Types de maintenance.</b> Mes deux dépannages sont du correctif. Avant de remplacer des fichiers sur le NAS j'avais fait une sauvegarde, et elle m'a servi à revenir en arrière.</li>
+    <li><b>Communication.</b> J'étais en contact avec le développeur. Un collègue a aussi modifié le même réglage que moi au même moment, et j'ai dû le remettre puis tout relancer. Il faut se coordonner avant de toucher à un serveur.</li>
+    <li><b>Outils numériques.</b> La panne ne se voyait pas sur les équipements. C'est en regardant les trames et les temps de réponse que j'ai pu avancer.</li>
+  </ul>
+  <p class="infos">Ressources : procédure du développeur, journal des trames de la passerelle, bases en réseau (adresse IP, DNS)</p>
   </div>
   <div class="manque">
   <h4>Ce qu'il me manque</h4>
@@ -199,7 +244,6 @@
 
 </section>
 
-<!-- INTEGRER -->
 <section class="etape" id="integrer">
 <span class="num">4</span>
 <h3>Intégrer</h3>
@@ -211,7 +255,7 @@
 <tr>
   <td class="ac">Appliquer la procédure d'installation d'un système</td>
   <td>
-    <p><b>SAE.</b> L'ancien automate du magasin (TSX Micro) est remplacé par un WAGO PFC200. On a déclaré les modules d'entrées/sorties dans CODESYS, relié les variables, puis programmé la porte en ladder (figure 3), le variateur en texte structuré et les vues de l'IHM (figure 4).</p>
+    <p><b>SAE.</b> L'ancien automate du magasin (TSX Micro) est remplacé par un WAGO PFC200. On a déclaré les modules d'entrées/sorties dans CODESYS, relié les variables, puis programmé la porte en ladder (figure 5), le variateur en texte structuré et les vues de l'IHM (figure 6).</p>
   </td>
   <td class="etat"><span class="jauge"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>Acquis</td>
 </tr>
@@ -228,11 +272,11 @@
 <div class="deux">
 <figure>
   <button type="button" class="zoom"><img src="img/ladder-porte.png" width="499" height="346" alt="Programme ladder de commande de la porte"></button>
-  <figcaption>Figure 3 : commande de la porte en ladder</figcaption>
+  <figcaption>Figure 5 : commande de la porte en ladder</figcaption>
 </figure>
 <figure>
   <button type="button" class="zoom"><img src="img/ihm-principale.png" width="1456" height="818" alt="Vue principale de l'IHM du magasin vertical"></button>
-  <figcaption>Figure 4 : vue principale de l'IHM du magasin vertical</figcaption>
+  <figcaption>Figure 6 : vue principale de l'IHM du magasin vertical</figcaption>
 </figure>
 </div>
 
@@ -240,10 +284,11 @@
   <div>
   <h4>Composantes essentielles</h4>
   <ul>
-  <li>Projet et qualité : en SAE, un programme séparé par fonction (initialisation, porte, variateur) et un compte rendu par étape.</li>
-  <li>Réseaux industriels : BACnet et LoRaWAN en entreprise, OPC UA en TP.</li>
-  <li>Accompagnement client : j'ai renommé des textes de la supervision pour qu'ils soient plus clairs, par exemple « Encrassement filtre » à la place de « Défaut filtre ».</li>
-</ul>
+    <li><b>Projet et qualité.</b> Chaque fonction a son programme (initialisation, porte, variateur), donc on peut essayer la porte seule avant de lancer le reste. Le ladder et le texte structuré sont des langages de la norme IEC 61131-3.</li>
+    <li><b>Réseaux industriels.</b> BACnet et LoRaWAN en entreprise, OPC UA en TP. Les noms doivent être exactement les mêmes partout : une de mes références ne marchait pas à cause d'un nom différent entre deux pages du programme.</li>
+    <li><b>Accompagnement client.</b> L'exploitant n'est pas automaticien. J'ai donc renommé des textes de la supervision, par exemple « Encrassement filtre » à la place de « Défaut filtre ».</li>
+  </ul>
+  <p class="infos">Ressources : cours d'automatisme et de supervision, méthode d'un collègue pour la partie Distech</p>
   </div>
   <div class="manque">
   <h4>Ce qu'il me manque</h4>
@@ -252,9 +297,75 @@
 </div>
 
 </section>
+
+<h2 id="projets">Projets</h2>
+
+<h3 class="groupe">En alternance chez SCS GTB</h3>
+<article class="projet">
+  <div>
+    <h4>Supervision d'un site industriel</h4>
+    <p class="sous">Plusieurs bâtiments, chauffage et climatisation</p>
+  </div>
+  <div>
+    <p>Je travaille sur la supervision et sur les automates Distech du site. J'ai modifié le programme des aérothermes pour passer à une consigne par zone, et repris des pages de la supervision : textes plus clairs, affichage des unités maître et esclave.</p>
+    <p class="infos">Outils : EC-gfxProgram, EC-Net, BACnet<br>Compétence : <a href="#integrer">Intégrer</a></p>
+  </div>
+</article>
+<article class="projet">
+  <div>
+    <h4>Têtes thermostatiques sans fil</h4>
+    <p class="sous">Radiateurs reliés à la supervision en LoRaWAN</p>
+  </div>
+  <div>
+    <p>Une passerelle reçoit les trames des têtes et les transmet à la supervision en BACnet. J'ai travaillé sur le réglage de la passerelle et cherché pourquoi les consignes n'arrivaient pas jusqu'aux têtes.</p>
+    <p class="infos">Outils : passerelle Milesight UG65, LoRaWAN, BACnet, JavaScript<br>Compétences : <a href="#maintenir">Maintenir</a>, <a href="#integrer">Intégrer</a></p>
+  </div>
+</article>
+<article class="projet">
+  <div>
+    <h4>Rénovation d'un immeuble de bureaux</h4>
+    <p class="sous">Documents GTB et intervention sur place</p>
+  </div>
+  <div>
+    <p>J'ai repris l'analyse fonctionnelle après les remarques du client : description des vues, des points lus et des points commandés. Je suis ensuite allé sur place pour relancer le logiciel de suivi énergétique et régler sa lenteur.</p>
+    <p class="infos">Outils : Word, Docker, commandes réseau<br>Compétences : <a href="#concevoir">Concevoir</a>, <a href="#maintenir">Maintenir</a></p>
+  </div>
+</article>
+<article class="projet">
+  <div>
+    <h4>Liste de points d'un campus</h4>
+    <p class="sous">Chaufferie, ventilation et tableaux électriques</p>
+  </div>
+  <div>
+    <p>La liste de points dit quel capteur ou quel actionneur va sur quelle entrée ou sortie d'automate. Je l'ai comparée onglet par onglet avec le document de référence, et corrigé des références qui étaient décalées d'une ou plusieurs lignes.</p>
+    <p class="infos">Outils : Excel, modules Distech ECLYPSE<br>Compétences : <a href="#concevoir">Concevoir</a>, <a href="#verifier">Vérifier</a></p>
+  </div>
+</article>
+
+<h3 class="groupe">En BUT GEII</h3>
+<article class="projet">
+  <div>
+    <h4>Mise à niveau d'un magasin vertical</h4>
+    <p class="sous">SAE du S3, en binôme</p>
+  </div>
+  <div>
+    <p>Le magasin range des paniers dans 15 nacelles. Son automate et son écran d'origine sont dépassés, on les remplace par un WAGO PFC200 et une nouvelle IHM (figures 5 et 6).</p>
+    <p>On a commencé par analyser les schémas électriques, puis on a fait la commande de la porte, du variateur et l'IHM. Ensuite je me suis occupé de l'initialisation (figure 1), et mon binôme de la mise à jour du contenu des nacelles.</p>
+    <p class="infos">Outils : CODESYS, grafcet, ladder, texte structuré<br>Compétences : <a href="#concevoir">Concevoir</a>, <a href="#verifier">Vérifier</a>, <a href="#integrer">Intégrer</a></p>
+  </div>
+</article>
+<article class="projet">
+  <div>
+    <h4>Supervision Panorama E² et OPC UA</h4>
+    <p class="sous">TP de supervision</p>
+  </div>
+  <div>
+    <p>J'ai créé un modèle de vanne dans Panorama E², réutilisé pour trois vannes sur une vue globale. J'ai ensuite fait communiquer un client et un serveur en OPC UA, d'abord avec un serveur simulé puis avec un automate WAGO (figure 2).</p>
+    <p class="infos">Outils : Panorama E², Prosys, UaExpert, CODESYS<br>Compétences : <a href="#verifier">Vérifier</a>, <a href="#integrer">Intégrer</a></p>
+  </div>
+</article>
 </div>
 
-<!-- PARCOURS -->
 <div class="fond" id="parcours"><div class="large">
 <h2>Parcours</h2>
 <div class="cv">
@@ -303,7 +414,6 @@
 
 <dialog id="visionneuse"><img alt=""></dialog>
 <script>
-// clic sur une figure : on l'affiche en grand, re-clic pour fermer
 const v = document.getElementById('visionneuse');
 for (const b of document.querySelectorAll('.zoom')) {
   b.title = 'Agrandir';
